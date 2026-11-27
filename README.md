@@ -1,1 +1,9 @@
-# iriseonggwang-homepage
+# 이리성광교회 홈페이지
+
+대한예수교장로회 이리성광교회 홈페이지입니다.
+
+- 홈페이지 주소: https://iriseonggwang.netlify.app
+- 주소: 전북특별자치도 익산시 신기1길 8 (모현동2가)
+
+## 사진첩 사진 바꾸기
+`gallery1.jpg` ~ `gallery4.jpg` 이름으로 이 창고에 사진을 넣으면 "사진으로 보는 성광"에 자동으로 나옵니다.
