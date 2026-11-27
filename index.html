@@ -19,6 +19,12 @@
 <meta property="og:description" content="사람을 살리고, 고치고, 세우는 교회 · 전북 익산 모현동 (대한예수교장로회 합동)">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#F4EFE4">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="이리성광교회">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACIAAAAwCAYAAAB0WahSAAACaElEQVR4Xu2Yy2sTURTGv3MzY2qrMT6KFkRNjG7FRAShm8ZFN+5ciC4EBevM4Mq68A8Q3LkQ6sbi1k1AF03EndiiIBgdK9LaoiBKIUKTuulrMkdmYqF5TCZOktLF/S3nztz73XO+e+ZyCGPzb8IKnVu1+C0InwE2WU+MYYshPJrnRmsSgFhExbeltWcgMsFsspF43i19nkK8iOwQ+LNWngKTCeKPrCfGg4gzsslRJpxnxhCA2f8W4hW9k1EVM5ePOIFsiD6RvOUsDGDI5vKezS8RCShBdlOLk9vZ0nrVYyObGvm347TN1gF3sKEJKnREyOBAD6YWlm9o2ZSTpgs2Wwf9Fq6KSDtCehWB6UuHcXS3ilAlIY/1HKFsV0emFZxABY5InwLEI2rdzoIign7YaaSQWmREtm1EPI9vqj+MwYGdnodjl1pfzdPHrqDMluc3c4vv8WNppm7cmcnzX5MZPoSL8T7PSYPw7tcLjH+4Wy+EhDRrHZ4euZ8vYnJhpalH7p3dVzWe+fLA1yONaOoRP/p7BArXYlWvGbkzsAL89KRHGiFL/LYt8TI1MjV+SI9Ij/ghPSI94kegboAg4PeyNWm8TF01Tj/8PreYx3ThdaDbmUNLV8W9YYHiiv0KxCYgPrEef7Kxu5GJU016QK3jtq6iYYHSqu2qOhFV8bW0ngFggpBn7Xiu9enaQylej3k24LYSWUc6WkcUUm4KUp6GSCm0k0b31DB3xPguWi6pgSkNuL3V/a2Kc05NR4XU4nSbQY4wTpdrus2b6bqQWrRc8jZVeu+OsN6NcUGh7kbEDz2bvAPQMAg//wIt/MY7xdLxNgAAAABJRU5ErkJggg==">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -423,6 +429,31 @@
     .day{grid-template-columns:1fr}
   }
 
+
+  /* ================= 앱 설치 ================= */
+  .app-li{display:none}
+  .app-band{display:flex;align-items:center;gap:20px;padding:26px 28px;margin:40px 0 0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px}
+  .app-band img{border-radius:16px;flex:none}
+  .app-band div{flex:1}
+  .app-band b{display:block;color:#fff;font-family:var(--serif);font-size:1.15rem;font-weight:800}
+  .app-band span{font-size:.88rem}
+  .app-band .btn{border:0;cursor:pointer;font-family:var(--sans)}
+  body.is-app .app-band,body.is-app .app-li{display:none!important}
+  .inst{position:fixed;inset:0;z-index:120;background:rgba(20,25,22,.55);display:flex;align-items:flex-end;justify-content:center;padding:16px}
+  .inst[hidden]{display:none}
+  .inst-card{position:relative;background:var(--paper);border-radius:22px;max-width:420px;width:100%;padding:30px 26px 26px;text-align:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);max-height:88vh;overflow:auto}
+  .inst-card img{border-radius:18px;margin:0 auto 10px;display:block}
+  .inst-card h3{font-family:var(--serif);font-weight:800;color:var(--ink);font-size:1.3rem;margin-bottom:14px}
+  .inst-card p{color:var(--ink);margin:12px 0 6px;text-align:left}
+  .inst-card ol{text-align:left;padding-left:22px;color:var(--body);font-size:.93rem;line-height:1.9}
+  .inst-card small{display:block;text-align:left;color:var(--muted);margin-top:4px}
+  .inst-x{position:absolute;right:14px;top:12px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:1rem}
+  .inst-ios,.inst-and,.inst-pc{display:none}
+  .inst.ios .inst-ios,.inst.and .inst-and,.inst.pc .inst-pc{display:block}
+  @media (min-width:761px){.inst{align-items:center}}
+  @media (max-width:980px){.app-li{display:block}.menu .app-install{color:var(--brass)}}
+  @media (max-width:760px){.app-band{flex-wrap:wrap;padding:22px}.app-band .btn{width:100%;justify-content:center}}
+
   /* ================= 하단 ================= */
   footer{background:var(--ink);color:rgba(255,255,255,.62);padding:90px 0 40px;font-size:.88rem}
   .foot-top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;padding-bottom:50px;border-bottom:1px solid rgba(255,255,255,.1)}
@@ -525,6 +556,7 @@
       <li><a href="#news">교회소식</a></li>
       <li><a href="#dept">교회학교·부서</a></li>
       <li><a href="#visit">오시는 길</a></li>
+      <li class="app-li"><a href="#" class="app-install">📱 앱으로 설치</a></li>
       <li><a href="#first" class="cta">처음 오시는 분</a></li>
     </ul>
   </div>
@@ -1041,6 +1073,11 @@
 <!-- ======================= 하단 ======================= -->
 <footer>
   <div class="wrap">
+    <div class="app-band">
+      <img src="/icons/icon-192.png" alt="" width="64" height="64">
+      <div><b>이리성광교회 앱</b><span>휴대폰 바탕화면에 교회 아이콘을 만들어 두고, 예배 시간·주보·설교를 한 번에 보세요.</span></div>
+      <button type="button" class="btn btn-brass app-install">앱으로 설치하기</button>
+    </div>
     <div class="foot-mid">
       <div>
         <div class="logo">
@@ -1079,6 +1116,24 @@
   <p class="bul-hint">휴대폰에서는 두 손가락으로 벌리거나 [확대]를 누르면 크게 볼 수 있습니다</p>
 </div>
 <div class="menu-dim" id="menuDim"></div>
+<!-- 앱 설치 안내 창 -->
+<div class="inst" id="inst" hidden>
+  <div class="inst-card" role="dialog" aria-modal="true" aria-label="앱 설치 방법">
+    <button class="inst-x" id="instX" aria-label="닫기">✕</button>
+    <img src="/icons/icon-192.png" alt="" width="72" height="72">
+    <h3>이리성광교회 앱 설치</h3>
+    <div class="inst-ios">
+      <p><b>아이폰</b>은 이렇게 설치해요</p>
+      <ol><li>화면 아래 <b>공유 버튼</b>(네모에서 화살표가 위로 나온 모양)을 누릅니다</li><li><b>홈 화면에 추가</b>를 누릅니다</li><li>오른쪽 위 <b>추가</b>를 누르면 끝!</li></ol>
+      <small>※ 사파리(Safari)에서 열어야 보입니다</small>
+    </div>
+    <div class="inst-and">
+      <p><b>안드로이드(갤럭시)</b>는 이렇게 설치해요</p>
+      <ol><li>화면 오른쪽 위 <b>점 세 개(⋮)</b> 또는 아래 <b>메뉴(≡)</b>를 누릅니다</li><li><b>홈 화면에 추가</b> 또는 <b>앱 설치</b>를 누릅니다</li><li><b>설치</b>(또는 추가)를 누르면 끝!</li></ol>
+    </div>
+    <div class="inst-pc"><p>컴퓨터에서는 주소창 오른쪽의 <b>설치 아이콘(⊕)</b>을 누르면 됩니다.</p></div>
+  </div>
+</div>
 <nav class="quickbar" aria-label="빠른 메뉴">
   <a href="#worship"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>예배시간</a>
   <a href="https://map.naver.com/p/search/%EC%9D%B5%EC%82%B0%EC%8B%9C%20%EC%8B%A0%EA%B8%B01%EA%B8%B8%208" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.3-7-11.5A7 7 0 0 1 19 9.5C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>길찾기</a>
@@ -1150,6 +1205,27 @@
     bm.querySelectorAll('.bt').forEach(x=>x.classList.toggle('on',x===t));
     imgs.forEach((im,k)=>im.hidden=String(k)!==t.dataset.b);bv.scrollTo(0,0);
   }));
+
+
+  // ===== 앱 설치 =====
+  const isApp=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  if(isApp)document.body.classList.add('is-app');
+  if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('/sw.js').catch(()=>{});}
+  let deferred=null;
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;});
+  addEventListener('appinstalled',()=>{document.body.classList.add('is-app');});
+  const inst=document.getElementById('inst');
+  const ua=navigator.userAgent;
+  const kind=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'ios':/Android/i.test(ua)?'and':'pc';
+  const openGuide=()=>{inst.className='inst '+kind;inst.hidden=false;};
+  document.querySelectorAll('.app-install').forEach(b=>b.addEventListener('click',async e=>{
+    e.preventDefault();
+    if(typeof setMenu==='function')setMenu(false);
+    if(deferred){deferred.prompt();try{await deferred.userChoice;}catch(_){}deferred=null;}
+    else openGuide();
+  }));
+  document.getElementById('instX').addEventListener('click',()=>inst.hidden=true);
+  inst.addEventListener('click',e=>{if(e.target===inst)inst.hidden=true;});
 
   // 부드럽게 나타나기
   const els=document.querySelectorAll('.reveal');
