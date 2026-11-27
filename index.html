@@ -454,6 +454,23 @@
   @media (max-width:980px){.app-li{display:block}.menu .app-install{color:var(--brass)}}
   @media (max-width:760px){.app-band{flex-wrap:wrap;padding:22px}.app-band .btn{width:100%;justify-content:center}}
 
+
+  .appbar{display:none}
+  @media (max-width:760px){
+    .appbar:not([hidden]){display:flex;align-items:center;gap:10px;position:fixed;left:0;right:0;top:0;z-index:60;background:#22332A;color:#fff;padding:8px 10px 8px 12px;padding-top:calc(8px + env(safe-area-inset-top))}
+    .appbar img{border-radius:8px;flex:none}
+    .appbar span{flex:1;font-size:.72rem;line-height:1.35;color:rgba(255,255,255,.8)}
+    .appbar span b{display:block;font-size:.88rem;color:#fff}
+    .appbar .app-install{border:0;background:#D9B880;color:#22332A;font-weight:800;font-family:var(--sans);font-size:.85rem;padding:8px 16px;border-radius:999px;cursor:pointer}
+    .appbar-x{border:0;background:none;color:rgba(255,255,255,.7);font-size:1rem;padding:4px 6px;cursor:pointer}
+    body.has-appbar header{top:54px}
+    body.has-appbar .hero{padding-top:54px}
+  }
+  .inst-inapp{display:none}
+  .inst.inapp .inst-inapp{display:block}
+  .inst.inapp .inst-ios,.inst.inapp .inst-and{display:none}
+  .inst-open{margin:12px 0 6px;width:100%;justify-content:center}
+
   /* ================= 하단 ================= */
   footer{background:var(--ink);color:rgba(255,255,255,.62);padding:90px 0 40px;font-size:.88rem}
   .foot-top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;padding-bottom:50px;border-bottom:1px solid rgba(255,255,255,.1)}
@@ -541,6 +558,12 @@
 <body>
 
 <!-- ======================= 상단 메뉴 ======================= -->
+<div class="appbar" id="appbar" hidden>
+  <img src="/icons/icon-192.png" alt="" width="34" height="34">
+  <span><b>이리성광교회 앱</b>바탕화면에 아이콘 만들기</span>
+  <button type="button" class="app-install">설치</button>
+  <button type="button" class="appbar-x" id="appbarX" aria-label="닫기">✕</button>
+</div>
 <header id="top">
   <div class="wrap nav">
     <a href="#home" class="logo" aria-label="이리성광교회 처음으로">
@@ -1131,6 +1154,12 @@
       <p><b>안드로이드(갤럭시)</b>는 이렇게 설치해요</p>
       <ol><li>화면 오른쪽 위 <b>점 세 개(⋮)</b> 또는 아래 <b>메뉴(≡)</b>를 누릅니다</li><li><b>홈 화면에 추가</b> 또는 <b>앱 설치</b>를 누릅니다</li><li><b>설치</b>(또는 추가)를 누르면 끝!</li></ol>
     </div>
+    <div class="inst-inapp">
+      <p><b>카카오톡·네이버 앱 안에서는 설치가 안 돼요.</b></p>
+      <p>휴대폰 기본 인터넷(크롬·사파리·삼성 인터넷)으로 열어 주세요.</p>
+      <a class="btn btn-dark inst-open" id="openExt" href="#">크롬·사파리로 열기</a>
+      <small>버튼이 안 되면: 화면 오른쪽 아래(또는 위)의 <b>점 세 개(⋮)</b> → <b>다른 브라우저로 열기</b>를 누르세요.</small>
+    </div>
     <div class="inst-pc"><p>컴퓨터에서는 주소창 오른쪽의 <b>설치 아이콘(⊕)</b>을 누르면 됩니다.</p></div>
   </div>
 </div>
@@ -1216,7 +1245,19 @@
   addEventListener('appinstalled',()=>{document.body.classList.add('is-app');});
   const inst=document.getElementById('inst');
   const ua=navigator.userAgent;
-  const kind=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'ios':/Android/i.test(ua)?'and':'pc';
+  const inApp=/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|DaumApps|everytimeApp/i.test(ua);
+  const kind=inApp?'inapp':/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'ios':/Android/i.test(ua)?'and':'pc';
+  // 카카오톡 안에서 열렸으면 기본 인터넷으로 열기
+  const here=location.href.split('#')[0];
+  const openExt=document.getElementById('openExt');
+  if(/KAKAOTALK/i.test(ua)) openExt.href='kakaotalk://web/openExternal?url='+encodeURIComponent(here);
+  else if(/Android/i.test(ua)) openExt.href='intent://'+here.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end';
+  else openExt.href=here;
+  // 휴대폰 맨 위 설치 띠 (앱으로 열었거나 닫았으면 안 보임)
+  const appbar=document.getElementById('appbar');
+  let barOff=false;try{barOff=localStorage.getItem('appbarOff')==='1'}catch(_){}
+  if(!isApp&&!barOff&&innerWidth<=760){appbar.hidden=false;document.body.classList.add('has-appbar');}
+  document.getElementById('appbarX').addEventListener('click',()=>{appbar.hidden=true;document.body.classList.remove('has-appbar');try{localStorage.setItem('appbarOff','1')}catch(_){}});
   const openGuide=()=>{inst.className='inst '+kind;inst.hidden=false;};
   document.querySelectorAll('.app-install').forEach(b=>b.addEventListener('click',async e=>{
     e.preventDefault();
