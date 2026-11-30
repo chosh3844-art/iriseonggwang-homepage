@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>이리성광교회 앱 설치</title>
+<meta name="description" content="누르면 바로 이리성광교회 앱 설치 화면으로 갑니다.">
+<meta property="og:title" content="이리성광교회 앱 설치">
+<meta property="og:description" content="누르시면 바로 교회 앱 설치 화면으로 갑니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iriseonggwang.netlify.app/app/">
+<meta property="og:image" content="https://iriseonggwang.netlify.app/icons/share-512.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="theme-color" content="#2A8FE0">
+<link rel="icon" href="/icons/favicon-48.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#EAF3FB;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#1d2a35;text-align:center}
+  .card{background:#fff;border-radius:26px;max-width:420px;width:100%;padding:34px 24px 28px;box-shadow:0 20px 50px -20px rgba(0,0,0,.3)}
+  img{width:110px;height:110px;border-radius:26px;display:block;margin:0 auto 18px;box-shadow:0 10px 24px -10px rgba(0,0,0,.35)}
+  h1{font-size:1.7rem;line-height:1.4;margin-bottom:12px}
+  p{font-size:1.2rem;line-height:1.7;color:#3b4a57}
+  .go{display:block;margin:26px 0 12px;min-height:72px;line-height:72px;border-radius:999px;background:#2A8FE0;color:#fff;font-size:1.45rem;font-weight:800;text-decoration:none;box-shadow:0 10px 22px -8px rgba(42,143,224,.8)}
+  .go:active{background:#1F7ACB}
+  .home{display:inline-block;margin-top:8px;font-size:1.05rem;color:#6b7a87}
+  .tip{margin-top:18px;font-size:1rem;color:#6b7a87;text-align:left;line-height:1.7}
+  .ios{display:none}
+  body.is-ios .ios{display:block} body.is-ios .and{display:none}
+</style>
+</head>
+<body>
+<div class="card">
+  <img src="/icons/icon-512.png" alt="이리성광교회 아이콘">
+  <h1>이리성광교회 앱</h1>
+  <p class="and">아래 <b>파란 단추</b>를 누르세요.<br>설치 창이 나오면 <b>설치</b>를 누르면 끝!</p>
+  <p class="ios">아래 <b>파란 단추</b>를 누르면<br>설치 방법이 나옵니다.</p>
+  <a class="go" id="go" href="/?install=1">교회 앱 설치하기</a>
+  <a class="home" href="/">홈페이지만 보기</a>
+  <p class="tip and">※ 예전에 만든 교회 아이콘(귀퉁이에 작은 표시가 있는 것)이 있으면 길게 눌러 지워 주세요.</p>
+</div>
+<script>
+(function(){
+  var ua=navigator.userAgent, host=location.host||'iriseonggwang.netlify.app';
+  var target='https://'+host+'/?install=1';
+  var isAnd=/Android/i.test(ua);
+  var isIOS=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var isKakao=/KAKAOTALK/i.test(ua);
+  var isSam=/SamsungBrowser/i.test(ua);
+  var isChrome=/Chrome\//i.test(ua)&&!isSam&&!/wv\)|; wv|EdgA|OPR|Whale|NAVER|KAKAOTALK|DaumApps|Instagram|FBAN|FBAV|Line\//i.test(ua);
+  var chromeUrl='intent://'+host+'/?install=1#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(target+'&fb=1')+';end';
+  var url;
+  if(isIOS){
+    document.body.classList.add('is-ios');
+    url=isKakao?'kakaotalk://web/openExternal?url='+encodeURIComponent('https://'+host+'/#install'):'/#install';
+  }else if(isAnd&&isChrome){
+    url=target;                 // 이미 크롬이면 그대로 설치 화면으로
+  }else if(isAnd){
+    url=chromeUrl;              // 삼성 인터넷·카카오톡·네이버 등 → 크롬으로 열어 설치
+  }else{
+    url=target;                 // 컴퓨터
+  }
+  var go=document.getElementById('go');
+  go.href=url;
+  // 누르자마자 바로 이동 (막히는 휴대폰은 파란 단추를 누르면 됨)
+  if(!isIOS||isKakao){ setTimeout(function(){ try{location.href=url;}catch(e){} },300); }
+})();
+</script>
+</body>
+</html>
