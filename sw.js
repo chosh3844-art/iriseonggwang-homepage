@@ -1,5 +1,5 @@
 // 이리성광교회 앱: 인터넷이 잠깐 끊겨도 마지막으로 본 화면을 보여 주는 장치
-const CACHE = 'iri-seonggwang-v3';
+const CACHE = 'iri-seonggwang-v4';
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(['/', '/manifest.webmanifest', '/icons/icon-192.png'])));
   self.skipWaiting();
