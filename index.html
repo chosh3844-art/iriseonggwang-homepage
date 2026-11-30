@@ -614,7 +614,7 @@
   .wel-card p{color:var(--body);font-size:1.12rem;line-height:1.7;margin-bottom:22px}
   .wel-btns{display:flex;flex-direction:column;gap:8px}
   .wel-btns button{min-height:62px;border-radius:999px;font-family:var(--sans);font-size:1.25rem;cursor:pointer}
-  .wel-yes{border:0;background:#2A8FE0;color:#fff;font-weight:800;box-shadow:0 8px 18px -8px rgba(42,143,224,.8)}.wel-yes:disabled{opacity:.7}
+  .wel-yes{border:0;background:#2A8FE0;color:#fff;font-weight:800;box-shadow:0 8px 18px -8px rgba(42,143,224,.8)}.wel-yes:disabled{opacity:.7}body.is-installed .wel.sw:not([hidden]),body.is-app .wel.sw:not([hidden]){display:flex!important}
   .wel-no{border:1px solid var(--line);background:none;color:var(--muted);font-size:1.05rem!important;min-height:52px!important}
   @media (min-width:761px){.wel{align-items:center}}
   @keyframes welup{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
@@ -1401,6 +1401,18 @@
     const b=e.currentTarget;await goInstall(b);closeWel();
   });
   addEventListener('appinstalled',()=>{wel.hidden=true;});
+  // 예전에 삼성 인터넷으로 설치한 분(아이콘 귀퉁이에 표시 있음): 크롬 새 앱으로 바꾸도록 한 번에 안내
+  let samDone=false;try{samDone=localStorage.getItem('samSwitched')==='1'}catch(_){}
+  const samOld=isAnd&&isSam&&!inApp&&!noChrome&&!forceInstall&&!samDone&&(isApp||document.body.classList.contains('is-installed'));
+  if(samOld&&Date.now()-welOff>7*864e5){
+    wel.classList.add('sw');
+    document.getElementById('welT').textContent='교회 앱을 새로 바꿔 주세요';
+    document.getElementById('welP').innerHTML='아래 <b>파란 단추</b>를 누르면 크롬이 열리고<br>새 교회 앱이 설치됩니다.<br><br>설치가 끝나면 <b>예전 아이콘</b>(귀퉁이에 작은 표시가 있는 것)은 길게 눌러 지워 주세요.';
+    document.getElementById('welYes').textContent='새 앱으로 바꾸기';
+    const no=document.getElementById('welNo');no.textContent='이미 바꿨어요';
+    no.addEventListener('click',()=>{try{localStorage.setItem('samSwitched','1')}catch(_){}});
+    setTimeout(()=>{wel.hidden=false;},1200);
+  }
 
   // 부드럽게 나타나기
   const els=document.querySelectorAll('.reveal');
