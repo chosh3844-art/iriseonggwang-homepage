@@ -1231,11 +1231,16 @@
       <small>※ 사파리(Safari)에서 열어야 보입니다</small>
     </div>
     <div class="inst-and">
-      <p><b>안드로이드(갤럭시)</b>는 이렇게 설치해요</p>
+      <p><b>지금 화면에서는 앱 설치 창을 띄울 수 없어요.</b></p>
+      <p style="margin-top:4px">카카오톡 등 다른 앱 안에서 열린 화면이면 '홈 화면에 추가'만 나옵니다. 아래 단추를 누르면 인터넷 앱에서 열리고, <b>앱 설치</b> 창이 바로 나옵니다.</p>
+      <a class="btn btn-dark inst-open" id="openChrome" href="#">크롬에서 열고 앱 설치</a>
+      <a class="btn btn-line inst-open" id="openSam" href="#" style="margin-top:0">삼성 인터넷에서 열고 앱 설치</a>
+      <details style="margin-top:10px;text-align:left"><summary style="cursor:pointer;color:var(--muted);font-size:.9rem">직접 설치하는 방법 보기</summary>
       <div class="inst-chrome"><p style="margin-top:4px"><b>크롬</b>에서</p>
       <ol><li>화면 오른쪽 위 <b>점 세 개(⋮)</b>를 누릅니다</li><li><b>앱 설치</b>를 누릅니다</li><li><b>설치</b>를 누르면 끝!</li></ol></div>
       <div class="inst-samsung"><p style="margin-top:4px"><b>삼성 인터넷</b>에서</p>
       <ol><li>주소창 오른쪽에 생기는 <b>설치 아이콘(아래 화살표 모양)</b>을 누릅니다</li><li>아이콘이 없으면 아래 <b>메뉴(≡)</b> → <b>현재 페이지 추가</b> → <b>앱스 화면</b>을 누릅니다</li><li><b>설치</b>를 누르면 끝!</li></ol></div>
+      </details>
       <small>※ 예전에 만든 바로가기 아이콘이 있으면 길게 눌러 먼저 지운 뒤 설치하세요.</small>
     </div>
     <div class="inst-inapp">
@@ -1331,7 +1336,7 @@
   const unmark=()=>{if(isApp)return;document.body.classList.remove('is-installed');try{localStorage.removeItem('iriInstalled')}catch(_){}};
   if(navigator.getInstalledRelatedApps){navigator.getInstalledRelatedApps().then(a=>{if(a&&a.length)markInstalled();else unmark();}).catch(()=>{});}
   // 주소 끝에 #install 을 붙여 들어오면 설치 여부와 상관없이 설치 안내를 바로 보여 줌
-  const forceInstall=location.hash==='#install';
+  const forceInstall=location.hash==='#install'||/[?&]install=1/.test(location.search);
   if(forceInstall){unmark();try{localStorage.removeItem('welOff');localStorage.removeItem('appbarOff')}catch(_){}}
   if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('/sw.js').catch(()=>{});}
   let deferred=window.__bip||null;
@@ -1347,10 +1352,14 @@
   if(/KAKAOTALK/i.test(ua)) openExt.href='kakaotalk://web/openExternal?url='+encodeURIComponent(here);
   else if(/Android/i.test(ua)) openExt.href='intent://'+here.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end';
   else openExt.href=here;
+  const host=location.host||'iriseonggwang.netlify.app';
+  const intent=pkg=>'intent://'+host+'/?install=1#Intent;scheme=https;package='+pkg+';S.browser_fallback_url='+encodeURIComponent('https://'+host+'/?install=1')+';end';
+  document.getElementById('openChrome').href=intent('com.android.chrome');
+  document.getElementById('openSam').href=intent('com.sec.android.app.sbrowser');
   // 휴대폰 맨 위 설치 띠 (앱으로 열었거나 닫았으면 안 보임)
   const appbar=document.getElementById('appbar');
   let barOff=false;try{barOff=localStorage.getItem('appbarOff')==='1'}catch(_){}
-  if(location.hash==='#install')barOff=false;
+  if(location.hash==='#install'||/[?&]install=1/.test(location.search))barOff=false;
   if(!isApp&&!barOff&&innerWidth<=760){appbar.hidden=false;document.body.classList.add('has-appbar');}
   document.getElementById('appbarX').addEventListener('click',()=>{appbar.hidden=true;document.body.classList.remove('has-appbar');try{localStorage.setItem('appbarOff','1')}catch(_){}});
   const isSam=/SamsungBrowser/i.test(ua);
