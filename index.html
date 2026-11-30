@@ -80,6 +80,10 @@
   .burger.x span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
   .burger.x span:nth-child(2){opacity:0}
   .burger.x span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+  .burger span{margin:5px auto}
+  .burger em{display:block;font-style:normal;font-family:var(--sans);font-size:.7rem;font-weight:700;line-height:1;margin-top:5px;text-align:center;letter-spacing:.08em;white-space:nowrap}
+  .burger.x span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+  .burger.x span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
 
   /* ================= 메인 배너 ================= */
   .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;color:var(--ink);overflow:hidden;background:#F4EFE4}
@@ -597,7 +601,7 @@
       <span class="logo-mark"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACIAAAAwCAYAAAB0WahSAAACaElEQVR4Xu2Yy2sTURTGv3MzY2qrMT6KFkRNjG7FRAShm8ZFN+5ciC4EBevM4Mq68A8Q3LkQ6sbi1k1AF03EndiiIBgdK9LaoiBKIUKTuulrMkdmYqF5TCZOktLF/S3nztz73XO+e+ZyCGPzb8IKnVu1+C0InwE2WU+MYYshPJrnRmsSgFhExbeltWcgMsFsspF43i19nkK8iOwQ+LNWngKTCeKPrCfGg4gzsslRJpxnxhCA2f8W4hW9k1EVM5ePOIFsiD6RvOUsDGDI5vKezS8RCShBdlOLk9vZ0nrVYyObGvm347TN1gF3sKEJKnREyOBAD6YWlm9o2ZSTpgs2Wwf9Fq6KSDtCehWB6UuHcXS3ilAlIY/1HKFsV0emFZxABY5InwLEI2rdzoIign7YaaSQWmREtm1EPI9vqj+MwYGdnodjl1pfzdPHrqDMluc3c4vv8WNppm7cmcnzX5MZPoSL8T7PSYPw7tcLjH+4Wy+EhDRrHZ4euZ8vYnJhpalH7p3dVzWe+fLA1yONaOoRP/p7BArXYlWvGbkzsAL89KRHGiFL/LYt8TI1MjV+SI9Ij/ghPSI94kegboAg4PeyNWm8TF01Tj/8PreYx3ThdaDbmUNLV8W9YYHiiv0KxCYgPrEef7Kxu5GJU016QK3jtq6iYYHSqu2qOhFV8bW0ngFggpBn7Xiu9enaQylej3k24LYSWUc6WkcUUm4KUp6GSCm0k0b31DB3xPguWi6pgSkNuL3V/a2Kc05NR4XU4nSbQY4wTpdrus2b6bqQWrRc8jZVeu+OsN6NcUGh7kbEDz2bvAPQMAg//wIt/MY7xdLxNgAAAABJRU5ErkJggg==" alt="대한예수교장로회(합동)"></span>
       <span class="logo-txt"><small>대한예수교장로회</small><b>이리성광교회</b></span>
     </a>
-    <button class="burger" id="burger" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
+    <button class="burger" id="burger" aria-label="메뉴 열기"><span></span><span></span><span></span><em id="burgerTxt" aria-hidden="true">메뉴</em></button>
     <ul class="menu" id="menu">
       <li><a href="#about">교회소개</a></li>
       <li><a href="#worship">예배안내</a></li>
@@ -1222,7 +1226,7 @@
   const setMenu=open=>{
     menu.classList.toggle('open',open);header.classList.toggle('menu-open',open);
     dim.classList.toggle('on',open);document.body.classList.toggle('noscroll',open);
-    burger.classList.toggle('x',open);burger.setAttribute('aria-label',open?'메뉴 닫기':'메뉴 열기');
+    burger.classList.toggle('x',open);var bt=document.getElementById('burgerTxt');if(bt)bt.textContent=open?'닫기':'메뉴';burger.setAttribute('aria-label',open?'메뉴 닫기':'메뉴 열기');
   };
   burger.addEventListener('click',()=>setMenu(!menu.classList.contains('open')));
   dim.addEventListener('click',()=>setMenu(false));
