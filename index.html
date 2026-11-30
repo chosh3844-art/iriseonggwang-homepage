@@ -474,7 +474,7 @@
   .inst-card small{display:block;text-align:left;color:var(--muted);margin-top:4px}
   .inst-x{position:absolute;right:14px;top:12px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:1rem}
   .inst-ios,.inst-and,.inst-pc{display:none}
-  .inst-samsung{display:none}.inst.sam .inst-samsung{display:block}.inst.sam .inst-chrome{display:none}
+  .inst-samsung{display:none}.inst.sam .inst-samsung{display:block}.inst.sam .inst-chrome{display:none}.inst-samnote{display:none}.inst.sam .inst-samnote{display:block}.inst.sam .inst-nosam{display:none!important}
   .inst.ios .inst-ios,.inst.and .inst-and,.inst.pc .inst-pc{display:block}
   @media (min-width:761px){.inst{align-items:center}}
   @media (max-width:980px){.app-li{display:block}.menu .app-install{color:var(--brass)}}
@@ -1231,17 +1231,19 @@
       <small>※ 사파리(Safari)에서 열어야 보입니다</small>
     </div>
     <div class="inst-and">
-      <p><b>지금 화면에서는 앱 설치 창을 띄울 수 없어요.</b></p>
-      <p style="margin-top:4px">카카오톡 등 다른 앱 안에서 열린 화면이면 '홈 화면에 추가'만 나옵니다. 아래 단추를 누르면 인터넷 앱에서 열리고, <b>앱 설치</b> 창이 바로 나옵니다.</p>
+      <div class="inst-samnote"><p><b>크롬으로 설치해 주세요.</b></p>
+      <p style="margin-top:4px">삼성 인터넷으로 설치하면 아이콘 귀퉁이에 <b>삼성 인터넷 표시</b>가 붙은 바로가기로만 만들어져요. 아래 단추를 누르면 크롬에서 열리고, <b>앱 설치</b>를 누르면 표시 없는 앱으로 설치됩니다.</p></div>
+      <p class="inst-nosam"><b>지금 화면에서는 앱 설치 창을 띄울 수 없어요.</b></p>
+      <p class="inst-nosam" style="margin-top:4px">카카오톡 등 다른 앱 안에서 열린 화면이면 '홈 화면에 추가'만 나옵니다. 아래 단추를 누르면 인터넷 앱에서 열리고, <b>앱 설치</b> 창이 바로 나옵니다.</p>
       <a class="btn btn-dark inst-open" id="openChrome" href="#">크롬에서 열고 앱 설치</a>
-      <a class="btn btn-line inst-open" id="openSam" href="#" style="margin-top:0">삼성 인터넷에서 열고 앱 설치</a>
+      <a class="btn btn-line inst-open inst-nosam" id="openSam" href="#" style="margin-top:0">삼성 인터넷에서 열고 앱 설치</a>
       <details style="margin-top:10px;text-align:left"><summary style="cursor:pointer;color:var(--muted);font-size:.9rem">직접 설치하는 방법 보기</summary>
       <div class="inst-chrome"><p style="margin-top:4px"><b>크롬</b>에서</p>
       <ol><li>화면 오른쪽 위 <b>점 세 개(⋮)</b>를 누릅니다</li><li><b>앱 설치</b>를 누릅니다</li><li><b>설치</b>를 누르면 끝!</li></ol></div>
       <div class="inst-samsung"><p style="margin-top:4px"><b>삼성 인터넷</b>에서</p>
       <ol><li>주소창 오른쪽에 생기는 <b>설치 아이콘(아래 화살표 모양)</b>을 누릅니다</li><li>아이콘이 없으면 아래 <b>메뉴(≡)</b> → <b>현재 페이지 추가</b> → <b>앱스 화면</b>을 누릅니다</li><li><b>설치</b>를 누르면 끝!</li></ol></div>
       </details>
-      <small>※ 예전에 만든 바로가기 아이콘이 있으면 길게 눌러 먼저 지운 뒤 설치하세요.</small>
+      <small>※ 예전에 만든 아이콘(귀퉁이에 작은 표시가 있는 것)은 길게 눌러 먼저 지운 뒤 설치하세요.</small>
     </div>
     <div class="inst-inapp">
       <p><b>카카오톡·네이버 앱 안에서는 설치가 안 돼요.</b></p>
@@ -1367,7 +1369,7 @@
   document.querySelectorAll('.app-install').forEach(b=>b.addEventListener('click',async e=>{
     e.preventDefault();
     if(typeof setMenu==='function')setMenu(false);
-    if(deferred){deferred.prompt();try{await deferred.userChoice;}catch(_){}deferred=null;}
+    if(deferred&&!isSam){deferred.prompt();try{await deferred.userChoice;}catch(_){}deferred=null;}
     else openGuide();
   }));
   document.getElementById('instX').addEventListener('click',()=>inst.hidden=true);
@@ -1381,7 +1383,7 @@
   wel.addEventListener('click',e=>{if(e.target===wel)closeWel();});
   document.getElementById('welYes').addEventListener('click',async()=>{
     closeWel();
-    if(deferred){deferred.prompt();try{await deferred.userChoice;}catch(_){}deferred=null;}
+    if(deferred&&!isSam){deferred.prompt();try{await deferred.userChoice;}catch(_){}deferred=null;}
     else openGuide();
   });
   addEventListener('appinstalled',()=>{wel.hidden=true;});
