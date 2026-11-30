@@ -1321,7 +1321,12 @@
   const markInstalled=()=>{document.body.classList.add('is-installed');try{localStorage.setItem('iriInstalled','1')}catch(_){}};
   try{if(localStorage.getItem('iriInstalled')==='1')document.body.classList.add('is-installed');}catch(_){}
   if(isApp)markInstalled();
-  if(navigator.getInstalledRelatedApps){navigator.getInstalledRelatedApps().then(a=>{if(a&&a.length)markInstalled();}).catch(()=>{});}
+  // 크롬·엣지는 실제로 설치돼 있는지 물어볼 수 있음: 지웠으면 다시 버튼이 보이게 함
+  const unmark=()=>{if(isApp)return;document.body.classList.remove('is-installed');try{localStorage.removeItem('iriInstalled')}catch(_){}};
+  if(navigator.getInstalledRelatedApps){navigator.getInstalledRelatedApps().then(a=>{if(a&&a.length)markInstalled();else unmark();}).catch(()=>{});}
+  // 주소 끝에 #install 을 붙여 들어오면 설치 여부와 상관없이 설치 안내를 바로 보여 줌
+  const forceInstall=location.hash==='#install';
+  if(forceInstall){unmark();try{localStorage.removeItem('welOff');localStorage.removeItem('appbarOff')}catch(_){}}
   if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('/sw.js').catch(()=>{});}
   let deferred=null;
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;});
@@ -1339,6 +1344,7 @@
   // 휴대폰 맨 위 설치 띠 (앱으로 열었거나 닫았으면 안 보임)
   const appbar=document.getElementById('appbar');
   let barOff=false;try{barOff=localStorage.getItem('appbarOff')==='1'}catch(_){}
+  if(location.hash==='#install')barOff=false;
   if(!isApp&&!barOff&&innerWidth<=760){appbar.hidden=false;document.body.classList.add('has-appbar');}
   document.getElementById('appbarX').addEventListener('click',()=>{appbar.hidden=true;document.body.classList.remove('has-appbar');try{localStorage.setItem('appbarOff','1')}catch(_){}});
   const openGuide=()=>{inst.className='inst '+kind;inst.hidden=false;};
@@ -1354,7 +1360,7 @@
   const wel=document.getElementById('wel');
   let welOff=0;try{welOff=+localStorage.getItem('welOff')||0}catch(_){}
   const closeWel=()=>{wel.hidden=true;try{localStorage.setItem('welOff',String(Date.now()))}catch(_){}};
-  if(!isApp&&Date.now()-welOff>7*864e5){setTimeout(()=>{if(!document.body.classList.contains('is-app'))wel.hidden=false;},1500);}
+  if(forceInstall||(!isApp&&Date.now()-welOff>7*864e5)){setTimeout(()=>{if(forceInstall||!document.body.classList.contains('is-installed'))wel.hidden=false;},forceInstall?300:1500);}
   document.getElementById('welNo').addEventListener('click',closeWel);
   wel.addEventListener('click',e=>{if(e.target===wel)closeWel();});
   document.getElementById('welYes').addEventListener('click',async()=>{
